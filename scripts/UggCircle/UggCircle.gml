@@ -68,8 +68,7 @@ function UggCircle(_x, _y, _z, _radius, _normalX, _normalY, _normalZ, _color = U
     _staticMatrix[@ 13] = _y;
     _staticMatrix[@ 14] = _z;
     
-    matrix_stack_push(_staticMatrix);
-    matrix_set(matrix_world, matrix_stack_top());
+    __UggMatrixPush(_staticMatrix);
     
     if (_wireframe ?? __UGG_WIREFRAME)
     {
@@ -88,7 +87,5 @@ function UggCircle(_x, _y, _z, _radius, _normalX, _normalY, _normalZ, _color = U
     }
     
     __UGG_RESET_SHADER
-    
-    matrix_stack_pop();
-    matrix_set(matrix_world, matrix_stack_top());
+    __UggMatrixPop();
 }

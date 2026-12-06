@@ -26,8 +26,7 @@ function UggCylinder(_x, _y, _z, _height, _radius, _color = UGG_DEFAULT_DIFFUSE_
     _staticMatrix[@ 13] = _y;
     _staticMatrix[@ 14] = _z;
     
-    matrix_stack_push(_staticMatrix);
-    matrix_set(matrix_world, matrix_stack_top());
+    __UggMatrixPush(_staticMatrix);
     
     if (_wireframe ?? __UGG_WIREFRAME)
     {
@@ -41,7 +40,5 @@ function UggCylinder(_x, _y, _z, _height, _radius, _color = UGG_DEFAULT_DIFFUSE_
     }
     
     __UGG_RESET_SHADER
-    
-    matrix_stack_pop();
-    matrix_set(matrix_world, matrix_stack_top());
+    __UggMatrixPop();
 }

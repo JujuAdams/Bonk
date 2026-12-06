@@ -94,14 +94,10 @@ function UggLine(_x1, _y1, _z1, _x2, _y2, _z2, _color = UGG_DEFAULT_DIFFUSE_COLO
         _staticMatrix[@ 13] = _y1;
         _staticMatrix[@ 14] = _z1;
         
-        matrix_stack_push(_staticMatrix);
-        matrix_set(matrix_world, matrix_stack_top());
-        
+        __UggMatrixPush(_staticMatrix);
         __UGG_VOLUME_SHADER
         vertex_submit(__UGG_USE_SHADERS? _volumeLine : _nativeLine, pr_trianglelist, -1);
-        
-        matrix_stack_pop();
-        matrix_set(matrix_world, matrix_stack_top());
+        __UggMatrixPop();
     }
     
     __UGG_RESET_SHADER

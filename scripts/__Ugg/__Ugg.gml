@@ -114,6 +114,8 @@ function __Ugg()
         __wireframePoint       = __UggPrebuildWireframeSphere(4, 4, 1, 1);
         __wireframePyramid     = __UggPrebuildWireframePyramid();
         __wireframeSphere      = __UggPrebuildWireframeSphere(UGG_SPHERE_STEPS, 6, 1, 3);
+        
+        __oldMatrix = matrix_build_identity();
     }
     
     shader_set(__shdUggVolume);

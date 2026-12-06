@@ -57,10 +57,9 @@ function UggCapsule(_x, _y, _z, _height, _radius, _color = UGG_DEFAULT_DIFFUSE_C
     _staticMatrix[@ 13] = _y;
     _staticMatrix[@ 14] = _z + _height;
     
-    matrix_stack_push(_staticMatrix);
-    matrix_set(matrix_world, matrix_stack_top());
+    __UggMatrixPush(_staticMatrix);
     vertex_submit(_cap, _primitive, -1);
-    matrix_stack_pop();
+    __UggMatrixPop();
     
     _staticMatrix[@  0] =  _radius;
     _staticMatrix[@  5] = -_radius;
@@ -69,10 +68,9 @@ function UggCapsule(_x, _y, _z, _height, _radius, _color = UGG_DEFAULT_DIFFUSE_C
     _staticMatrix[@ 13] = _y;
     _staticMatrix[@ 14] = _z;
     
-    matrix_stack_push(_staticMatrix);
-    matrix_set(matrix_world, matrix_stack_top());
+    __UggMatrixPush(_staticMatrix);
     vertex_submit(_cap, _primitive, -1);
-    matrix_stack_pop();
+    __UggMatrixPop();
     
     _staticMatrix[@  0] = _radius;
     _staticMatrix[@  5] = _radius;
@@ -81,12 +79,9 @@ function UggCapsule(_x, _y, _z, _height, _radius, _color = UGG_DEFAULT_DIFFUSE_C
     _staticMatrix[@ 13] = _y;
     _staticMatrix[@ 14] = _z + _height/2;
     
-    matrix_stack_push(_staticMatrix);
-    matrix_set(matrix_world, matrix_stack_top());
+    __UggMatrixPush(_staticMatrix);
     vertex_submit(_body, _primitive, -1);
-    matrix_stack_pop();
-    
-    matrix_set(matrix_world, matrix_stack_top());
+    __UggMatrixPop();
     
     __UGG_RESET_SHADER
 }

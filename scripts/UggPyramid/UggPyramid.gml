@@ -28,8 +28,7 @@ function UggPyramid(_x, _y, _z, _xSize, _ySize, _zSize, _color = UGG_DEFAULT_DIF
     _staticMatrix[@ 13] = _y;
     _staticMatrix[@ 14] = _z;
     
-    matrix_stack_push(_staticMatrix);
-    matrix_set(matrix_world, matrix_stack_top());
+    __UggMatrixPush(_staticMatrix);
     
     if (_wireframe ?? __UGG_WIREFRAME)
     {
@@ -43,7 +42,5 @@ function UggPyramid(_x, _y, _z, _xSize, _ySize, _zSize, _color = UGG_DEFAULT_DIF
     }
     
     __UGG_RESET_SHADER
-    
-    matrix_stack_pop();
-    matrix_set(matrix_world, matrix_stack_top());
+    __UggMatrixPop();
 }

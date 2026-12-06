@@ -122,11 +122,10 @@ function UggArrow(_x1, _y1, _z1, _x2, _y2, _z2, _arrowSize = undefined, _color =
         _workMatrix[@ 13] = _y1;
         _workMatrix[@ 14] = _z1;
         
-        matrix_stack_push(_workMatrix);
-        matrix_set(matrix_world, matrix_stack_top());
-        
+        __UggMatrixPush(_workMatrix);
         __UGG_VOLUME_SHADER
         vertex_submit(__UGG_USE_SHADERS? _volumeLine : _nativeLine, pr_trianglelist, -1);
+        __UggMatrixPop();
     }
     
     _workMatrix[@  0] = _vectorMatrix[@  0]*_arrowSize;
@@ -145,9 +144,7 @@ function UggArrow(_x1, _y1, _z1, _x2, _y2, _z2, _arrowSize = undefined, _color =
     _workMatrix[@ 13] = _y2;
     _workMatrix[@ 14] = _z2;
     
-    matrix_stack_pop();
-    matrix_stack_push(_workMatrix);
-    matrix_set(matrix_world, matrix_stack_top());
+    __UggMatrixPush(_workMatrix);
     
     //Shaders carry over
     if (_wireframe)
@@ -160,6 +157,5 @@ function UggArrow(_x1, _y1, _z1, _x2, _y2, _z2, _arrowSize = undefined, _color =
     }
     
     __UGG_RESET_SHADER
-    matrix_stack_pop();
-    matrix_set(matrix_world, matrix_stack_top());
+    __UggMatrixPop();
 }

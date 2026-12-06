@@ -961,16 +961,7 @@ function __BonkCommonWorld(_cellXSize, _cellYSize, _cellZSize)
     DrawNeighborhoodForRange = function(_aabb, _color)
     {
         DrawCellsFromRange(_aabb);
-        
-        var _oldEnable = gpu_get_ztestenable();
-        var _oldWrite = gpu_get_zwriteenable();
-        gpu_set_ztestenable(false);
-        gpu_set_zwriteenable(false);
-        
         DrawShapesFromRange(_aabb, _color, true);
-        
-        gpu_set_ztestenable(_oldEnable);
-        gpu_set_zwriteenable(_oldWrite);
         
         return self;
     }
@@ -978,16 +969,7 @@ function __BonkCommonWorld(_cellXSize, _cellYSize, _cellZSize)
     DrawNeighborhoodForArray = function(_array, _color)
     {
         DrawCellsFromArray(_array);
-        
-        var _oldEnable = gpu_get_ztestenable();
-        var _oldWrite = gpu_get_zwriteenable();
-        gpu_set_ztestenable(false);
-        gpu_set_zwriteenable(false);
-        
         DrawShapesFromArray(_array, _color, true);
-        
-        gpu_set_ztestenable(_oldEnable);
-        gpu_set_zwriteenable(_oldWrite);
         
         return self;
     }
