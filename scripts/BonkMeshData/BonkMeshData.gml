@@ -1,3 +1,12 @@
+/// Constructor that creates a Bonk mesh data struct. Structs created with this function can be
+/// passed to mesh shapes to give mesh shapes the necessary collision data. Mesh data can only
+/// contain triangles. Triangles can be added to mesh data by parsing a vertex buffer. Multiple
+/// vertex buffers can be added to the same mesh data if you wish (e.g. a composite scene).
+/// 
+/// The cell size parameters for this constructor define the size of cells in local space for the
+/// mesh. Try to choose a cell size that balances the number of triangles per cell and the  number
+/// of cells touching other colliding shapes.
+/// 
 /// @param cellSizeX
 /// @param cellSizeY
 /// @param cellSizeZ

@@ -142,6 +142,8 @@ function BonkSetupMesh(_matrix, _meshData, _groupVector = BONK_DEFAULT_GROUP)
     
     __BonkCommonInstanceFunctions(_groupVector);
     __BonkCommonMesh(_meshData);
+    
+    mask_index = __BonkMaskAAB;
     SetMatrix(_matrix);
     
     DrawMask = function(_color = c_white, _z = z)
