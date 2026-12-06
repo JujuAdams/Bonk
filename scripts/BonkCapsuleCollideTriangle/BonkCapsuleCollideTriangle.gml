@@ -19,7 +19,6 @@ function BonkCapsuleCollideTriangle(_capsule, _triangle, _struct = undefined)
         var _capsuleZ = z - 0.5*height + radius;
     }
     
-    
     with(_triangle)
     {
         if (__matrix == undefined)

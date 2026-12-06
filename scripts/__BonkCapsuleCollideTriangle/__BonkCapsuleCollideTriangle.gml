@@ -1,5 +1,7 @@
 // Feather disable all
 
+// TODO - Remove this abstracted function
+
 function __BonkCapsuleCollideTriangle(_capsuleX, _capsuleY, _capsuleZ, _capsuleHeight, _capsuleRadius,   _triangleShape,   _triX1, _triY1, _triZ1,   _triX2, _triY2, _triZ2,   _triX3, _triY3, _triZ3,   _hardEdge12, _hardEdge23, _hardEdge31,   _struct = undefined)
 {
     if (BONK_EXPERIMENT_FORCE_EDGE_KIND != undefined)

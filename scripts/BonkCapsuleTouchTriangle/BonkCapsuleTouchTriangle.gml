@@ -7,6 +7,9 @@
 
 function BonkCapsuleTouchTriangle(_capsule, _triangle)
 {
+    static _staticVector = array_create(4, 0);
+    var _vector = _staticVector;
+    
     with(_capsule)
     {
         var _capsuleHeight = height - 2*radius;
@@ -19,37 +22,62 @@ function BonkCapsuleTouchTriangle(_capsule, _triangle)
     
     with(_triangle)
     {
-        var _triX1 = x1;
-        var _triY1 = y1;
-        var _triZ1 = z1;
+        if (__matrix == undefined)
+        {
+            var _triX1 = x1;
+            var _triY1 = y1;
+            var _triZ1 = z1;
+            
+            var _triX2 = x2;
+            var _triY2 = y2;
+            var _triZ2 = z2;
+            
+            var _triX3 = x3;
+            var _triY3 = y3;
+            var _triZ3 = z3;
+        }
+        else
+        {
+            var _matrix = __matrix;
+            
+            matrix_transform_vertex(_matrix, x1, y1, z1, 1, _vector);
+            var _triX1 = _vector[0]; var _triY1 = _vector[1]; var _triZ1 = _vector[2];
+            
+            matrix_transform_vertex(_matrix, x2, y2, z2, 1, _vector);
+            var _triX2 = _vector[0]; var _triY2 = _vector[1]; var _triZ2 = _vector[2];
+            
+            matrix_transform_vertex(_matrix, x3, y3, z3, 1, _vector);
+            var _triX3 = _vector[0]; var _triY3 = _vector[1]; var _triZ3 = _vector[2];
+        }
         
-        var _triX2 = x2;
-        var _triY2 = y2;
-        var _triZ2 = z2;
+        var _dX12 = _triX2 - _triX1;
+        var _dY12 = _triY2 - _triY1;
+        var _dZ12 = _triZ2 - _triZ1;
         
-        var _triX3 = x3;
-        var _triY3 = y3;
-        var _triZ3 = z3;
+        var _dX23 = _triX3 - _triX2;
+        var _dY23 = _triY3 - _triY2;
+        var _dZ23 = _triZ3 - _triZ2;
         
-        var _dX12 = __bonkDX12;
-        var _dY12 = __bonkDY12;
-        var _dZ12 = __bonkDZ12;
+        var _dX31 = _triX1 - _triX3;
+        var _dY31 = _triY1 - _triY3;
+        var _dZ31 = _triZ1 - _triZ3;
         
-        var _dX23 = __bonkDX23;
-        var _dY23 = __bonkDY23;
-        var _dZ23 = __bonkDZ23;
+        var _edgeSqrLength12 = _dX12*_dX12 + _dY12*_dY12 + _dZ12*_dZ12;
+        var _edgeSqrLength23 = _dX23*_dX23 + _dY23*_dY23 + _dZ23*_dZ23;
+        var _edgeSqrLength31 = _dX31*_dX31 + _dY31*_dY31 + _dZ31*_dZ31;
         
-        var _dX31 = __bonkDX31;
-        var _dY31 = __bonkDY31;
-        var _dZ31 = __bonkDZ31;
+        var _normalX = _dZ12*_dY31 - _dY12*_dZ31;
+        var _normalY = _dX12*_dZ31 - _dZ12*_dX31;
+        var _normalZ = _dY12*_dX31 - _dX12*_dY31;
         
-        var _normalX = normalX;
-        var _normalY = normalY;
-        var _normalZ = normalZ;
-        
-        var _edgeSqrLength12 = __bonkLengthSqr12;
-        var _edgeSqrLength23 = __bonkLengthSqr23;
-        var _edgeSqrLength31 = __bonkLengthSqr31;
+        var _length = sqrt(_normalX*_normalX + _normalY*_normalY + _normalZ*_normalZ);
+        if (_length > 0)
+        {
+            var _coeff = 1 / _length;
+            _normalX *= _coeff;
+            _normalY *= _coeff;
+            _normalZ *= _coeff;
+        }
     }
     
     if (_normalZ == 0)
