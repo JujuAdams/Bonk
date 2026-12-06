@@ -33,9 +33,42 @@ function __BonkCommonWorld(_cellXSize, _cellYSize, _cellZSize)
     SetPosition = function() {};
     AddPosition = function() {};
     
+    __AddWorldOffset = function(_dX, _dY, _dZ)
+    {
+        SetOffset(offsetX + _dX, offsetY + _dY, offsetZ + _dZ);
+    }
+    
     LineHit = function(_x1, _y1, _z1, _x2, _y2, _z2, _groupFilter = undefined, _struct = undefined)
     {
         return BonkLineHitWorld(self, _x1, _y1, _z1, _x2, _y2, _z2, _struct, _groupFilter);
+    }
+    
+    SetOffset = function(_x, _y, _z)
+    {
+        var _dX = _x - offsetX;
+        var _dY = _y - offsetY;
+        var _dZ = _z - offsetZ;
+        
+        offsetX = _x;
+        offsetY = _y;
+        offsetZ = _z;
+        
+        var _bonkShapeArray = __bonkShapeArray;
+        var _i = 0;
+        repeat(array_length(_bonkShapeArray))
+        {
+            _bonkShapeArray[_i].__AddWorldOffset(_dX, _dY, _dZ);
+            ++_i;
+        }
+    }
+    
+    GetOffset = function()
+    {
+        return {
+            x: offsetX,
+            y: offsetY,
+            z: offsetZ,
+        };
     }
     
     Touch = function(_subjectShape, _groupFilter = undefined)
@@ -52,13 +85,13 @@ function __BonkCommonWorld(_cellXSize, _cellYSize, _cellZSize)
         
         var _aabb = _subjectShape.GetAABB();
         
-        var _shapeXMin = floor(_aabb.xMin / __bonkCellXSize);
-        var _shapeYMin = floor(_aabb.yMin / __bonkCellYSize);
-        var _shapeZMin = floor(_aabb.zMin / __bonkCellZSize);
+        var _shapeXMin = floor((_aabb.xMin - offsetX) / __bonkCellXSize);
+        var _shapeYMin = floor((_aabb.yMin - offsetY) / __bonkCellYSize);
+        var _shapeZMin = floor((_aabb.zMin - offsetZ) / __bonkCellZSize);
         
-        var _shapeXMax = floor(_aabb.xMax / __bonkCellXSize);
-        var _shapeYMax = floor(_aabb.yMax / __bonkCellYSize);
-        var _shapeZMax = floor(_aabb.zMax / __bonkCellZSize);
+        var _shapeXMax = floor((_aabb.xMax - offsetX) / __bonkCellXSize);
+        var _shapeYMax = floor((_aabb.yMax - offsetY) / __bonkCellYSize);
+        var _shapeZMax = floor((_aabb.zMax - offsetZ) / __bonkCellZSize);
         
         if ((_shapeXMin > _maxCellX) || (_shapeYMin > _maxCellY) || (_shapeZMin > _maxCellZ)
         ||  (_shapeXMax < _minCellX) || (_shapeYMax < _minCellY) || (_shapeZMax < _minCellZ))
@@ -158,13 +191,13 @@ function __BonkCommonWorld(_cellXSize, _cellYSize, _cellZSize)
         
         var _aabb = _subjectShape.GetAABB();
         
-        var _shapeXMin = floor(_aabb.xMin / __bonkCellXSize);
-        var _shapeYMin = floor(_aabb.yMin / __bonkCellYSize);
-        var _shapeZMin = floor(_aabb.zMin / __bonkCellZSize);
+        var _shapeXMin = floor((_aabb.xMin - offsetX) / __bonkCellXSize);
+        var _shapeYMin = floor((_aabb.yMin - offsetY) / __bonkCellYSize);
+        var _shapeZMin = floor((_aabb.zMin - offsetZ) / __bonkCellZSize);
         
-        var _shapeXMax = floor(_aabb.xMax / __bonkCellXSize);
-        var _shapeYMax = floor(_aabb.yMax / __bonkCellYSize);
-        var _shapeZMax = floor(_aabb.zMax / __bonkCellZSize);
+        var _shapeXMax = floor((_aabb.xMax - offsetX) / __bonkCellXSize);
+        var _shapeYMax = floor((_aabb.yMax - offsetY) / __bonkCellYSize);
+        var _shapeZMax = floor((_aabb.zMax - offsetZ) / __bonkCellZSize);
         
         if ((_shapeXMin > _maxCellX) || (_shapeYMin > _maxCellY) || (_shapeZMin > _maxCellZ)
         ||  (_shapeXMax < _minCellX) || (_shapeYMax < _minCellY) || (_shapeZMax < _minCellZ))
@@ -184,7 +217,7 @@ function __BonkCommonWorld(_cellXSize, _cellYSize, _cellZSize)
             
             if ((_shapeXMin == _shapeXMax) && (_shapeYMin == _shapeYMax) && (_shapeZMin == _shapeZMax))
             {
-                var _shapeArray = GetShapeArrayFromPoint(_subjectShape.x, _subjectShape.y, _subjectShape.z);
+                var _shapeArray = __GetShapeArrayFromPoint(_subjectShape.x, _subjectShape.y, _subjectShape.z);
                 var _i = 0;
                 repeat(array_length(_shapeArray))
                 {
@@ -267,13 +300,13 @@ function __BonkCommonWorld(_cellXSize, _cellYSize, _cellZSize)
         
         var _aabb = _subjectShape.GetAABB();
         
-        var _shapeXMin = floor(_aabb.xMin / __bonkCellXSize);
-        var _shapeYMin = floor(_aabb.yMin / __bonkCellYSize);
-        var _shapeZMin = floor(_aabb.zMin / __bonkCellZSize);
+        var _shapeXMin = floor((_aabb.xMin - offsetX) / __bonkCellXSize);
+        var _shapeYMin = floor((_aabb.yMin - offsetY) / __bonkCellYSize);
+        var _shapeZMin = floor((_aabb.zMin - offsetZ) / __bonkCellZSize);
         
-        var _shapeXMax = floor(_aabb.xMax / __bonkCellXSize);
-        var _shapeYMax = floor(_aabb.yMax / __bonkCellYSize);
-        var _shapeZMax = floor(_aabb.zMax / __bonkCellZSize);
+        var _shapeXMax = floor((_aabb.xMax - offsetX) / __bonkCellXSize);
+        var _shapeYMax = floor((_aabb.yMax - offsetY) / __bonkCellYSize);
+        var _shapeZMax = floor((_aabb.zMax - offsetZ) / __bonkCellZSize);
         
         if ((_shapeXMin > _maxCellX) || (_shapeYMin > _maxCellY) || (_shapeZMin > _maxCellZ)
         ||  (_shapeXMax < _minCellX) || (_shapeYMax < _minCellY) || (_shapeZMax < _minCellZ))
@@ -292,7 +325,7 @@ function __BonkCommonWorld(_cellXSize, _cellYSize, _cellZSize)
             
             if ((_shapeXMin == _shapeXMax) && (_shapeYMin == _shapeYMax) && (_shapeZMin == _shapeZMax))
             {
-                var _shapeArray = GetShapeArrayFromPoint(_subjectShape.x, _subjectShape.y, _subjectShape.z);
+                var _shapeArray = __GetShapeArrayFromPoint(_subjectShape.x, _subjectShape.y, _subjectShape.z);
                 var _i = 0;
                 repeat(array_length(_shapeArray))
                 {
@@ -370,13 +403,13 @@ function __BonkCommonWorld(_cellXSize, _cellYSize, _cellZSize)
     GetAABB = function()
     {
         return {
-            xMin: __bonkCellXSize*__bonkMinCellX,
-            yMin: __bonkCellYSize*__bonkMinCellY,
-            zMin: __bonkCellZSize*__bonkMinCellZ,
+            xMin: offsetX + __bonkCellXSize*__bonkMinCellX,
+            yMin: offsetY + __bonkCellYSize*__bonkMinCellY,
+            zMin: offsetZ + __bonkCellZSize*__bonkMinCellZ,
             
-            xMax: __bonkCellXSize*(__bonkMaxCellX+1),
-            yMax: __bonkCellYSize*(__bonkMaxCellY+1),
-            zMax: __bonkCellZSize*(__bonkMaxCellZ+1),
+            xMax: offsetX + __bonkCellXSize*(__bonkMaxCellX+1),
+            yMax: offsetY + __bonkCellYSize*(__bonkMaxCellY+1),
+            zMax: offsetZ + __bonkCellZSize*(__bonkMaxCellZ+1),
         };
     }
     
@@ -454,13 +487,13 @@ function __BonkCommonWorld(_cellXSize, _cellYSize, _cellZSize)
         
         var _aabb = _shape.GetAABB();
         
-        var _cellXMin = clamp(floor((_aabb.xMin / __bonkCellXSize)), BONK_WORLD_CELL_MIN, BONK_WORLD_CELL_MAX);
-        var _cellYMin = clamp(floor((_aabb.yMin / __bonkCellYSize)), BONK_WORLD_CELL_MIN, BONK_WORLD_CELL_MAX);
-        var _cellZMin = clamp(floor((_aabb.zMin / __bonkCellZSize)), BONK_WORLD_CELL_MIN, BONK_WORLD_CELL_MAX);
+        var _cellXMin = clamp(floor((_aabb.xMin - offsetX) / __bonkCellXSize), BONK_WORLD_CELL_MIN, BONK_WORLD_CELL_MAX);
+        var _cellYMin = clamp(floor((_aabb.yMin - offsetY) / __bonkCellYSize), BONK_WORLD_CELL_MIN, BONK_WORLD_CELL_MAX);
+        var _cellZMin = clamp(floor((_aabb.zMin - offsetZ) / __bonkCellZSize), BONK_WORLD_CELL_MIN, BONK_WORLD_CELL_MAX);
         
-        var _cellXMax = clamp(floor((_aabb.xMax / __bonkCellXSize)), BONK_WORLD_CELL_MIN, BONK_WORLD_CELL_MAX);
-        var _cellYMax = clamp(floor((_aabb.yMax / __bonkCellYSize)), BONK_WORLD_CELL_MIN, BONK_WORLD_CELL_MAX);
-        var _cellZMax = clamp(floor((_aabb.zMax / __bonkCellZSize)), BONK_WORLD_CELL_MIN, BONK_WORLD_CELL_MAX);
+        var _cellXMax = clamp(floor((_aabb.xMax - offsetX) / __bonkCellXSize), BONK_WORLD_CELL_MIN, BONK_WORLD_CELL_MAX);
+        var _cellYMax = clamp(floor((_aabb.yMax - offsetY) / __bonkCellYSize), BONK_WORLD_CELL_MIN, BONK_WORLD_CELL_MAX);
+        var _cellZMax = clamp(floor((_aabb.zMax - offsetZ) / __bonkCellZSize), BONK_WORLD_CELL_MIN, BONK_WORLD_CELL_MAX);
         
         __bonkMinCellX = min(__bonkMinCellX, _cellXMin, _cellXMax);
         __bonkMinCellY = min(__bonkMinCellY, _cellYMin, _cellYMax);
@@ -472,10 +505,10 @@ function __BonkCommonWorld(_cellXSize, _cellYSize, _cellZSize)
         
         if (__BonkIsInstance()) //TODO - Optimize
         {
-            var _left   = __bonkCellXSize*__bonkMinCellX;
-            var _top    = __bonkCellYSize*__bonkMinCellY;
-            var _right  = __bonkCellXSize*(__bonkMaxCellX+1);
-            var _bottom = __bonkCellYSize*(__bonkMaxCellY+1);
+            var _left   = offsetX + __bonkCellXSize*__bonkMinCellX;
+            var _top    = offsetY + __bonkCellYSize*__bonkMinCellY;
+            var _right  = offsetX + __bonkCellXSize*(__bonkMaxCellX+1);
+            var _bottom = offsetY + __bonkCellYSize*(__bonkMaxCellY+1);
             
             x = 0.5*(_left + _right);
             y = 0.5*(_top + _bottom);
@@ -514,13 +547,13 @@ function __BonkCommonWorld(_cellXSize, _cellYSize, _cellZSize)
         
         var _aabb = _shape.GetAABB();
         
-        var _cellX = clamp(floor(_aabb.xMin / __bonkCellXSize), BONK_WORLD_CELL_MIN, BONK_WORLD_CELL_MAX);
-        var _cellY = clamp(floor(_aabb.yMin / __bonkCellYSize), BONK_WORLD_CELL_MIN, BONK_WORLD_CELL_MAX);
-        var _cellZ = clamp(floor(_aabb.zMin / __bonkCellZSize), BONK_WORLD_CELL_MIN, BONK_WORLD_CELL_MAX);
+        var _cellX = clamp(floor((_aabb.xMin - offsetX) / __bonkCellXSize), BONK_WORLD_CELL_MIN, BONK_WORLD_CELL_MAX);
+        var _cellY = clamp(floor((_aabb.yMin - offsetY) / __bonkCellYSize), BONK_WORLD_CELL_MIN, BONK_WORLD_CELL_MAX);
+        var _cellZ = clamp(floor((_aabb.zMin - offsetZ) / __bonkCellZSize), BONK_WORLD_CELL_MIN, BONK_WORLD_CELL_MAX);
         
-        var _cellXSize = 1 + clamp(floor(_aabb.xMax / __bonkCellXSize), BONK_WORLD_CELL_MIN, BONK_WORLD_CELL_MAX) - _cellX;
-        var _cellYSize = 1 + clamp(floor(_aabb.yMax / __bonkCellYSize), BONK_WORLD_CELL_MIN, BONK_WORLD_CELL_MAX) - _cellY;
-        var _cellZSize = 1 + clamp(floor(_aabb.zMax / __bonkCellZSize), BONK_WORLD_CELL_MIN, BONK_WORLD_CELL_MAX) - _cellZ;
+        var _cellXSize = 1 + clamp(floor((_aabb.xMax - offsetX) / __bonkCellXSize), BONK_WORLD_CELL_MIN, BONK_WORLD_CELL_MAX) - _cellX;
+        var _cellYSize = 1 + clamp(floor((_aabb.yMax - offsetY) / __bonkCellYSize), BONK_WORLD_CELL_MIN, BONK_WORLD_CELL_MAX) - _cellY;
+        var _cellZSize = 1 + clamp(floor((_aabb.zMax - offsetZ) / __bonkCellZSize), BONK_WORLD_CELL_MIN, BONK_WORLD_CELL_MAX) - _cellZ;
         
         var _z = _cellZ;
         repeat(_cellZSize)
@@ -643,9 +676,11 @@ function __BonkCommonWorld(_cellXSize, _cellYSize, _cellZSize)
         }
     }
     
-    GetShapeArrayFromPoint = function(_x, _y, _z)
+    __GetShapeArrayFromPoint = function(_x, _y, _z)
     {
-        return GetShapeArrayFromCell(_x / __bonkCellXSize, _y / __bonkCellYSize, _z / __bonkCellZSize);
+        return GetShapeArrayFromCell((_x - offsetX) / __bonkCellXSize,
+                                     (_y - offsetY) / __bonkCellYSize,
+                                     (_z - offsetZ) / __bonkCellZSize);
     }
     
     GetShapeArrayFromCell = function(_x, _y, _z)
@@ -760,13 +795,13 @@ function __BonkCommonWorld(_cellXSize, _cellYSize, _cellZSize)
         var _maxCellY = __bonkMaxCellY;
         var _maxCellZ = __bonkMaxCellZ;
         
-        var _xMin = floor(_struct.xMin / __bonkCellXSize);
-        var _yMin = floor(_struct.yMin / __bonkCellYSize);
-        var _zMin = floor(_struct.zMin / __bonkCellZSize);
+        var _xMin = floor((_struct.xMin - offsetX) / __bonkCellXSize);
+        var _yMin = floor((_struct.yMin - offsetY) / __bonkCellYSize);
+        var _zMin = floor((_struct.zMin - offsetZ) / __bonkCellZSize);
         
-        var _xMax = floor(_struct.xMax / __bonkCellXSize);
-        var _yMax = floor(_struct.yMax / __bonkCellYSize);
-        var _zMax = floor(_struct.zMax / __bonkCellZSize);
+        var _xMax = floor((_struct.xMax - offsetX) / __bonkCellXSize);
+        var _yMax = floor((_struct.yMax - offsetY) / __bonkCellYSize);
+        var _zMax = floor((_struct.zMax - offsetZ) / __bonkCellZSize);
         
         if ((_xMin > _maxCellX) || (_yMin > _maxCellY) || (_zMin > _maxCellZ)
         ||  (_xMax < _minCellX) || (_yMax < _minCellY) || (_zMax < _minCellZ))
@@ -1032,13 +1067,13 @@ function __BonkCommonWorld(_cellXSize, _cellYSize, _cellZSize)
         var _dZ = _z2 - _z1;
         
         //FIXME - Calculate these values when changing bounds
-        var _xMin = __bonkMinCellX*__bonkCellXSize;
-        var _yMin = __bonkMinCellY*__bonkCellYSize;
-        var _zMin = __bonkMinCellZ*__bonkCellZSize;
+        var _xMin = offsetX + __bonkMinCellX*__bonkCellXSize;
+        var _yMin = offsetY + __bonkMinCellY*__bonkCellYSize;
+        var _zMin = offsetZ + __bonkMinCellZ*__bonkCellZSize;
         
-        var _xMax = (__bonkMaxCellX+1)*__bonkCellXSize;
-        var _yMax = (__bonkMaxCellY+1)*__bonkCellYSize;
-        var _zMax = (__bonkMaxCellZ+1)*__bonkCellZSize;
+        var _xMax = offsetX + (__bonkMaxCellX+1)*__bonkCellXSize;
+        var _yMax = offsetY + (__bonkMaxCellY+1)*__bonkCellYSize;
+        var _zMax = offsetZ + (__bonkMaxCellZ+1)*__bonkCellZSize;
         
         if (_dX == 0)
         {

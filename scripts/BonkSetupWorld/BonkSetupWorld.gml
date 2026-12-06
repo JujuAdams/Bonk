@@ -142,6 +142,10 @@ function BonkSetupWorld(_cellXSize, _cellYSize, _cellZSize)
     
     __BonkCommonWorld(_cellXSize, _cellYSize, _cellZSize);
     
+    offsetX = 0;
+    offsetY = 0;
+    offsetZ = 0;
+    
     mask_index = __BonkMaskAAB;
     image_xscale = 0;
     image_yscale = 0;

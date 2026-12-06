@@ -42,7 +42,7 @@ function __BonkClassShared(_groupVector) constructor
         SetPosition(x + _dX, y + _dY, z + _dZ);
     }
     
-    static Offset = function(_dX, _dY, _dZ)
+    static __AddWorldOffset = function(_dX, _dY, _dZ)
     {
         __SetPositionFree(x + _dX, y + _dY, z + _dZ);
     }

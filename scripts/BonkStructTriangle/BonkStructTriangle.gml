@@ -46,6 +46,21 @@ function BonkStructTriangle(_x1, _y1, _z1, _x2, _y2, _z2, _x3, _y3, _z3, _groupV
     
     SetPosition = __SetPositionFree;
     
+    static __AddWorldOffset = function(_dX, _dY, _dZ)
+    {
+        x1 += _dX;
+        y1 += _dY;
+        z1 += _dZ;
+        
+        x2 += _dX;
+        y2 += _dY;
+        z2 += _dZ;
+        
+        x3 += _dX;
+        y3 += _dY;
+        z3 += _dZ;
+    }
+    
     static DebugDraw = function(_color = undefined, _wireframe = undefined, _softEdgeColor = undefined)
     {
         __BONK_VERIFY_UGG

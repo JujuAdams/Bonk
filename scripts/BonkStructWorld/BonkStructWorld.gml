@@ -18,6 +18,10 @@ function BonkStructWorld(_cellXSize, _cellYSize, _cellZSize) constructor
     
     __BonkCommonWorld(_cellXSize, _cellYSize, _cellZSize);
     
+    offsetX = 0;
+    offsetY = 0;
+    offsetZ = 0;
+    
     static RemoveFromWorld = function()
     {
         if (__bonkWorld != undefined)

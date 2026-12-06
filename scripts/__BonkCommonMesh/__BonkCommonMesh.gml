@@ -47,15 +47,34 @@ function __BonkCommonMesh(_meshData)
     __bonkSpatialMap    = _meshData.__bonkSpatialMap;
     __bonkTriangleArray = _meshData.__bonkTriangleArray;
     
+    toString = function()
+    {
+        return $"<mesh {__bonkMatrix[12]}, {__bonkMatrix[13]}, {__bonkMatrix[14]}>";
+    }
+    
     __SetPositionFree = function(_x = x, _y = y, _z = z)
     {
         AddPosition(_x - x, _y - y, _z - z);
+        
+        return self;
     }
     
     __SetPositionInWorld = __SetPositionFree;
     SetPosition = __SetPositionFree;
     
     AddPosition = function(_dX, _dY, _dZ)
+    {
+        if ((_dX != 0) || (_dY != 0) || (_dZ != 0))
+        {
+            if (__bonkWorld != undefined) __bonkWorld.__RemoveShape(self);
+            __AddWorldOffset(_dX, _dY, _dZ);
+            if (__bonkWorld != undefined) __bonkWorld.__AddShape(self);
+        }
+        
+        return self;
+    }
+    
+    __AddWorldOffset = function(_dX, _dY, _dZ)
     {
         static _staticMatrix = matrix_build_identity();
         
@@ -66,26 +85,24 @@ function __BonkCommonMesh(_meshData)
         _matrix[@ 13] += _dY;
         _matrix[@ 14] += _dZ;
         
-        SetMatrix(_matrix);
-    }
-    
-    toString = function()
-    {
-        return $"<mesh {__bonkMatrix[12]}, {__bonkMatrix[13]}, {__bonkMatrix[14]}>";
+        __SetMatrix(_matrix);
     }
     
     SetMatrix = function(_matrix)
     {
+        if ((__bonkMatrix != undefined) && array_equals(__bonkMatrix, _matrix)) return;
+        
+        if (__bonkWorld != undefined) __bonkWorld.__RemoveShape(self);
+        __SetMatrix(_matrix);
+        if (__bonkWorld != undefined) __bonkWorld.__AddShape(self);
+        
+        return self;
+    }
+    
+    __SetMatrix = function(_matrix)
+    {
         if (__bonkMatrix != undefined)
         {
-            if (array_equals(__bonkMatrix, _matrix)) return;
-            
-            //Remove the shape from its world before we change the AABB
-            if (__bonkWorld != undefined)
-            {
-                __bonkWorld.__RemoveShape(self);
-            }
-            
             array_copy(__bonkMatrix, 0, _matrix, 0, 16);
         }
         else
@@ -156,26 +173,12 @@ function __BonkCommonMesh(_meshData)
             image_xscale = max(BONK_INSTANCE_MIN_SIZE, __bonkWidth ) / BONK_MASK_SIZE;
             image_yscale = max(BONK_INSTANCE_MIN_SIZE, __bonkHeight) / BONK_MASK_SIZE;
         }
-        
-        //Re-add to the world
-        if (__bonkWorld != undefined)
-        {
-            __bonkWorld.__AddShape(self);
-        }
-        
-        return self;
     };
     
     GetMatrix = function()
     {
-        if (__bonkMatrix == undefined)
-        {
-            return matrix_build_identity();
-        }
-        else
-        {
-            return __bonkMatrix;
-        }
+        static _identityMatrix = matrix_build_identity();
+        return __bonkMatrix ?? _identityMatrix;
     };
     
     GetInverseMatrix = function()
