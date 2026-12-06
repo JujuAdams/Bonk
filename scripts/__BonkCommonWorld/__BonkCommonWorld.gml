@@ -1,17 +1,18 @@
 // Feather disable all
 
+/// @param isInstance
 /// @param cellXSize
 /// @param cellYSize
 /// @param cellZSize
 
-function __BonkCommonWorld(_cellXSize, _cellYSize, _cellZSize)
+function __BonkCommonWorld(_isInstance, _cellXSize, _cellYSize, _cellZSize)
 {
     bonkType = BONK_TYPE_WORLD;
     __bonkWorld = undefined;
     bonkGroup = undefined;
     
     
-    
+    __isInstance    = _isInstance;
     __bonkCellXSize = _cellXSize;
     __bonkCellYSize = _cellYSize;
     __bonkCellZSize = _cellZSize;
@@ -503,7 +504,7 @@ function __BonkCommonWorld(_cellXSize, _cellYSize, _cellZSize)
         __bonkMaxCellY = max(__bonkMaxCellY, _cellYMin, _cellYMax);
         __bonkMaxCellZ = max(__bonkMaxCellZ, _cellZMin, _cellZMax);
         
-        if (__BonkIsInstance()) //TODO - Optimize
+        if (__isInstance)
         {
             var _left   = offsetX + __bonkCellXSize*__bonkMinCellX;
             var _top    = offsetY + __bonkCellYSize*__bonkMinCellY;

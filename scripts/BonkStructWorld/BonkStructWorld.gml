@@ -16,7 +16,7 @@ function BonkStructWorld(_cellXSize, _cellYSize, _cellZSize) constructor
         array_pop(bonkCreateCallstack);
     }
     
-    __BonkCommonWorld(_cellXSize, _cellYSize, _cellZSize);
+    __BonkCommonWorld(false, _cellXSize, _cellYSize, _cellZSize);
     
     offsetX = 0;
     offsetY = 0;

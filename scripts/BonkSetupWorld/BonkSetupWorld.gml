@@ -140,7 +140,7 @@ function BonkSetupWorld(_cellXSize, _cellYSize, _cellZSize)
         array_pop(bonkCreateCallstack);
     }
     
-    __BonkCommonWorld(_cellXSize, _cellYSize, _cellZSize);
+    __BonkCommonWorld(true, cellXSize, _cellYSize, _cellZSize);
     
     offsetX = 0;
     offsetY = 0;
