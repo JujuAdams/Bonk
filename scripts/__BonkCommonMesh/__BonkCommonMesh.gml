@@ -47,12 +47,27 @@ function __BonkCommonMesh(_meshData)
     __bonkSpatialMap    = _meshData.__bonkSpatialMap;
     __bonkTriangleArray = _meshData.__bonkTriangleArray;
     
-    //These are not available and don't do anything. Users should move meshes by setting the
-    //transformation matrix
-    SetPosition          = function() {};
-    __SetPositionInWorld = function() {};
-    __SetPositionFree    = function() {};
-    AddPosition          = function() {};
+    __SetPositionFree = function(_x = x, _y = y, _z = z)
+    {
+        AddPosition(_x - x, _y - y, _z - z);
+    }
+    
+    __SetPositionInWorld = __SetPositionFree;
+    SetPosition = __SetPositionFree;
+    
+    AddPosition = function(_dX, _dY, _dZ)
+    {
+        static _staticMatrix = matrix_build_identity();
+        
+        var _matrix = _staticMatrix;
+        array_copy(_matrix, 0, __bonkMatrix, 0, 16);
+        
+        _matrix[@ 12] += _dX;
+        _matrix[@ 13] += _dY;
+        _matrix[@ 14] += _dZ;
+        
+        SetMatrix(_matrix);
+    }
     
     toString = function()
     {

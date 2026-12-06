@@ -26,7 +26,7 @@ function BonkInstancePlaceList(_subjectInstance, _dX, _dY, _objectOrArray = Bonk
     
     if (not __BonkIsInstance(_subjectInstance))
     {
-        __BonkError("Can only use BonkInstancePlaceList() with instances");
+        __BonkError("Can only use `BonkInstancePlaceList()` with instances");
     }
     
     if (_list == undefined)

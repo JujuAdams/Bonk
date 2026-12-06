@@ -26,28 +26,6 @@ function BonkStructSphere(_x, _y, _z, _radius, _groupVector = BONK_DEFAULT_GROUP
     
     
     
-    static __SetPositionFree = function(_x = x, _y = y, _z = z)
-    {
-        x = _x;
-        y = _y;
-        z = _z;
-        
-        return self;
-    }
-    
-    static __SetPositionInWorld = function(_x = x, _y = y, _z = z)
-    {
-        __bonkWorld.__MoveShape(_x - x, _y - y, _z - z, self);
-        
-        x = _x;
-        y = _y;
-        z = _z;
-        
-        return self;
-    }
-    
-    SetPosition = __SetPositionFree;
-    
     static SetRadius = function(_radius = radius)
     {
         radius = _radius;

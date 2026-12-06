@@ -30,28 +30,6 @@ function BonkStructAAB(_x, _y, _z, _xSize, _ySize, _zSize, _groupVector = BONK_D
     
     
     
-    static __SetPositionFree = function(_x = x, _y = y, _z = z)
-    {
-        x = _x;
-        y = _y;
-        z = _z;
-        
-        return self;
-    }
-    
-    static __SetPositionInWorld = function(_x = x, _y = y, _z = z)
-    {
-        __bonkWorld.__MoveShape(_x - x, _y - y, _z - z, self);
-        
-        x = _x;
-        y = _y;
-        z = _z;
-        
-        return self;
-    }
-    
-    SetPosition = __SetPositionFree;
-    
     static SetSize = function(_x = xSize, _y = ySize, _z = zSize)
     {
         xSize = _x;

@@ -15,9 +15,36 @@ function __BonkClassShared(_groupVector) constructor
     
     
     
+    static __SetPositionFree = function(_x = x, _y = y, _z = z)
+    {
+        x = _x;
+        y = _y;
+        z = _z;
+        
+        return self;
+    }
+    
+    static __SetPositionInWorld = function(_x = x, _y = y, _z = z)
+    {
+        __bonkWorld.__MoveShape(_x - x, _y - y, _z - z, self);
+        
+        x = _x;
+        y = _y;
+        z = _z;
+        
+        return self;
+    }
+    
+    SetPosition = __SetPositionFree;
+    
     static AddPosition = function(_dX, _dY, _dZ)
     {
         SetPosition(x + _dX, y + _dY, z + _dZ);
+    }
+    
+    static Offset = function(_dX, _dY, _dZ)
+    {
+        __SetPositionFree(x + _dX, y + _dY, z + _dZ);
     }
     
     static RemoveFromWorld = function()

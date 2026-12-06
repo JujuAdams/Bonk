@@ -16,6 +16,7 @@ function BonkStructMesh(_matrix, _meshData) constructor
     }
     
     __BonkCommonMesh(_meshData);
+    
     SetMatrix(_matrix);
     
     static RemoveFromWorld = function()

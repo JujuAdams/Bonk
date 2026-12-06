@@ -28,28 +28,6 @@ function BonkStructCapsule(_x, _y, _z, _height, _radius, _groupVector = BONK_DEF
     
     
     
-    static __SetPositionFree = function(_x = x, _y = y, _z = z)
-    {
-        x = _x;
-        y = _y;
-        z = _z;
-        
-        return self;
-    }
-    
-    static __SetPositionInWorld = function(_x = x, _y = y, _z = z)
-    {
-        __bonkWorld.__MoveShape(_x - x, _y - y, _z - z, self);
-        
-        x = _x;
-        y = _y;
-        z = _z;
-        
-        return self;
-    }
-    
-    SetPosition = __SetPositionFree;
-    
     static SetHeight = function(_height = height)
     {
         height = _height;

@@ -40,31 +40,5 @@ function BonkStructHeightmap(_function, _x, _y, _z, _cellLeft, _cellTop, _cellCo
     
     UpdateBoundingBox(_zMin, _zMax);
     
-    
-    
-    
-    
-    static __SetPositionFree = function(_x = x, _y = y, _z = z)
-    {
-        x = _x;
-        y = _y;
-        z = _z;
-        
-        return self;
-    }
-    
-    static __SetPositionInWorld = function(_x = x, _y = y, _z = z)
-    {
-        __bonkWorld.__MoveShape(_x - x, _y - y, _z - z, self);
-        
-        x = _x;
-        y = _y;
-        z = _z;
-        
-        return self;
-    }
-    
-    SetPosition = __SetPositionFree;
-    
     static __UpdateBoundingBox = function() {}
 }
