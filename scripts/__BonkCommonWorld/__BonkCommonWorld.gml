@@ -50,26 +50,28 @@ function __BonkCommonWorld(_isInstance, _cellXSize, _cellYSize, _cellZSize)
         var _dY = _y - offsetY;
         var _dZ = _z - offsetZ;
         
-        offsetX = _x;
-        offsetY = _y;
-        offsetZ = _z;
-        
-        var _bonkShapeArray = __bonkShapeArray;
-        var _i = 0;
-        repeat(array_length(_bonkShapeArray))
+        if ((_dX != 0) || (_dY != 0) || (_dZ != 0))
         {
-            _bonkShapeArray[_i].__AddWorldOffset(_dX, _dY, _dZ);
-            ++_i;
+            if (__isInstance)
+            {
+                x += _dX;
+                y += _dY;
+            }
+            
+            offsetX = _x;
+            offsetY = _y;
+            offsetZ = _z;
+            
+            var _bonkShapeArray = __bonkShapeArray;
+            var _i = 0;
+            repeat(array_length(_bonkShapeArray))
+            {
+                _bonkShapeArray[_i].__AddWorldOffset(_dX, _dY, _dZ);
+                ++_i;
+            }
         }
-    }
-    
-    GetOffset = function()
-    {
-        return {
-            x: offsetX,
-            y: offsetY,
-            z: offsetZ,
-        };
+        
+        return self;
     }
     
     Touch = function(_subjectShape, _groupFilter = undefined)
@@ -1067,14 +1069,22 @@ function __BonkCommonWorld(_isInstance, _cellXSize, _cellYSize, _cellZSize)
         var _dY = _y2 - _y1;
         var _dZ = _z2 - _z1;
         
-        //FIXME - Calculate these values when changing bounds
-        var _xMin = offsetX + __bonkMinCellX*__bonkCellXSize;
-        var _yMin = offsetY + __bonkMinCellY*__bonkCellYSize;
-        var _zMin = offsetZ + __bonkMinCellZ*__bonkCellZSize;
+        _x1 -= offsetX;
+        _y1 -= offsetY;
+        _z1 -= offsetZ;
         
-        var _xMax = offsetX + (__bonkMaxCellX+1)*__bonkCellXSize;
-        var _yMax = offsetY + (__bonkMaxCellY+1)*__bonkCellYSize;
-        var _zMax = offsetZ + (__bonkMaxCellZ+1)*__bonkCellZSize;
+        _x2 -= offsetX;
+        _y2 -= offsetY;
+        _z2 -= offsetZ;
+        
+        //FIXME - Calculate these values when changing bounds
+        var _xMin = __bonkMinCellX*__bonkCellXSize;
+        var _yMin = __bonkMinCellY*__bonkCellYSize;
+        var _zMin = __bonkMinCellZ*__bonkCellZSize;
+        
+        var _xMax = (__bonkMaxCellX+1)*__bonkCellXSize;
+        var _yMax = (__bonkMaxCellY+1)*__bonkCellYSize;
+        var _zMax = (__bonkMaxCellZ+1)*__bonkCellZSize;
         
         if (_dX == 0)
         {
