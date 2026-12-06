@@ -14,10 +14,12 @@ function UggCone(_x, _y, _z, _height, _radius, _color = UGG_DEFAULT_DIFFUSE_COLO
 {
     __UGG_GLOBAL
     __UGG_COLOR_UNIFORMS
-    static _volumeCone    = _global.__volumeCone;
-    static _wireframeCone = _global.__wireframeCone;
-    static _nativeCone    = _global.__nativeCone;
-    static _staticMatrix  = matrix_build_identity();
+    static _volumeCone     = _global.__volumeCone;
+    static _wireframeCone  = _global.__wireframeCone;
+    static _nativeCone     = _global.__nativeCone;
+    static _oldWorldMatrix = matrix_build_identity();
+    static _staticMatrix   = matrix_build_identity();
+    static _newWorldMatrix = matrix_build_identity();
     
     _staticMatrix[@  0] = _radius;
     _staticMatrix[@  5] = _radius;
@@ -26,7 +28,9 @@ function UggCone(_x, _y, _z, _height, _radius, _color = UGG_DEFAULT_DIFFUSE_COLO
     _staticMatrix[@ 13] = _y;
     _staticMatrix[@ 14] = _z;
     
-    __UggMatrixPush(_staticMatrix);
+    matrix_get(matrix_world, _oldWorldMatrix);
+    matrix_multiply(_staticMatrix, _oldWorldMatrix, _newWorldMatrix);
+    matrix_set(matrix_world, _newWorldMatrix);
     
     if (_wireframe ?? __UGG_WIREFRAME)
     {
@@ -40,5 +44,6 @@ function UggCone(_x, _y, _z, _height, _radius, _color = UGG_DEFAULT_DIFFUSE_COLO
     }
     
     __UGG_RESET_SHADER
-    __UggMatrixPop();
+    
+    matrix_set(matrix_world, _oldWorldMatrix);
 }

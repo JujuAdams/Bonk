@@ -1,7 +1,7 @@
 {
   "$GMShader":"",
-  "%Name":"__shdUggVolume",
-  "name":"__shdUggVolume",
+  "%Name":"__shdUggVolumeLit",
+  "name":"__shdUggVolumeLit",
   "parent":{
     "name":"(System)",
     "path":"folders/Ugg/(System).yy",

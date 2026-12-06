@@ -1,12 +1,12 @@
 {
   "$GMScript":"v1",
-  "%Name":"UggSetWireframeShader",
+  "%Name":"UggSetLitVolumes",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"UggSetWireframeShader",
+  "name":"UggSetLitVolumes",
   "parent":{
-    "name":"Misc",
-    "path":"folders/Ugg/Misc.yy",
+    "name":"Settings",
+    "path":"folders/Ugg/Settings.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

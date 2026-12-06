@@ -1,12 +1,12 @@
 {
   "$GMScript":"v1",
-  "%Name":"__UggMatrixPop",
+  "%Name":"UggGetLitVolumes",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"__UggMatrixPop",
+  "name":"UggGetLitVolumes",
   "parent":{
-    "name":"(System)",
-    "path":"folders/Ugg/(System).yy",
+    "name":"Settings",
+    "path":"folders/Ugg/Settings.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",
