@@ -25,6 +25,7 @@ function __BonkCommonWorld(_cellXSize, _cellYSize, _cellZSize)
     
     __bonkSpatialMap = ds_map_create(); //FIXME - Memory leak!
     
+    __bonkShapeArray = [];
     __bonkWorkerArray = [];
     
     
@@ -388,6 +389,7 @@ function __BonkCommonWorld(_cellXSize, _cellYSize, _cellZSize)
         __bonkMinCellZ = 0;
         __bonkMaxCellZ = 0;
         
+        array_resize(__bonkShapeArray, 0);
         ds_map_clear(__bonkSpatialMap);
         
         var _i = 0;
@@ -444,6 +446,8 @@ function __BonkCommonWorld(_cellXSize, _cellYSize, _cellZSize)
         {
             _shape.RemoveFromWorld();
         }
+        
+        array_push(__bonkShapeArray, _shape);
         
         _shape.__bonkWorld = self;
         _shape.SetPosition = _shape.__SetPositionInWorld;
@@ -505,6 +509,9 @@ function __BonkCommonWorld(_cellXSize, _cellYSize, _cellZSize)
     
     __RemoveShape = function(_shape) //FIXME - Do this faster
     {
+        var _index = array_get_index(__bonkShapeArray, _shape);
+        if (_index >= 0) array_delete(__bonkShapeArray, _index, 1);
+        
         var _aabb = _shape.GetAABB();
         
         var _cellX = clamp(floor(_aabb.xMin / __bonkCellXSize), BONK_WORLD_CELL_MIN, BONK_WORLD_CELL_MAX);
