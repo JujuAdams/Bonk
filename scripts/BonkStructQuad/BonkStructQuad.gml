@@ -57,6 +57,10 @@ function BonkStructQuad(_x1, _y1, _z1, _x2, _y2, _z2, _x3, _y3, _z3, _groupVecto
         x3 += _dX;
         y3 += _dY;
         z3 += _dZ;
+        
+        x4 += _dX;
+        y4 += _dY;
+        z4 += _dZ;
     }
     
     static Refresh = function()
