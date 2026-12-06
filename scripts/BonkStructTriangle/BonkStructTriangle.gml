@@ -51,7 +51,7 @@ function BonkStructTriangle(_x1, _y1, _z1, _x2, _y2, _z2, _x3, _y3, _z3, _groupV
         __BONK_VERIFY_UGG
         if (_wireframe)
         {
-            if (_softEdgeColor == undefined)
+            if ((_color != undefined) && (_softEdgeColor == undefined))
             {
                 _softEdgeColor = merge_colour(_color, c_white, 0.66);
             }

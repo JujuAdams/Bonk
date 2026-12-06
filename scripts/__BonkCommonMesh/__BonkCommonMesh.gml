@@ -630,11 +630,6 @@ function __BonkCommonMesh(_meshData)
     {
         static _map = ds_map_create();
         
-        //TODO - Use matrix transform
-        var _xShape = x;
-        var _yShape = y;
-        var _zShape = z;
-        
         var _minCellX = __bonkMinCellX;
         var _minCellY = __bonkMinCellY;
         var _minCellZ = __bonkMinCellZ;
@@ -643,37 +638,43 @@ function __BonkCommonMesh(_meshData)
         var _maxCellY = __bonkMaxCellY;
         var _maxCellZ = __bonkMaxCellZ;
         
-        var _xMin = floor((_struct.xMin - _xShape) / __bonkCellXSize);
-        var _yMin = floor((_struct.yMin - _yShape) / __bonkCellYSize);
-        var _zMin = floor((_struct.zMin - _zShape) / __bonkCellZSize);
+        var _aabb = GetOtherAABB(_struct);
         
-        var _xMax = floor((_struct.xMax - _xShape) / __bonkCellXSize);
-        var _yMax = floor((_struct.yMax - _yShape) / __bonkCellYSize);
-        var _zMax = floor((_struct.zMax - _zShape) / __bonkCellZSize);
+        var _shapeXMin = floor(_aabb.xMin / __bonkCellXSize);
+        var _shapeYMin = floor(_aabb.yMin / __bonkCellYSize);
+        var _shapeZMin = floor(_aabb.zMin / __bonkCellZSize);
         
-        if ((_xMin > _maxCellX) || (_yMin > _maxCellY) || (_zMin > _maxCellZ)
-        ||  (_xMax < _minCellX) || (_yMax < _minCellY) || (_zMax < _minCellZ))
+        var _shapeXMax = floor(_aabb.xMax / __bonkCellXSize);
+        var _shapeYMax = floor(_aabb.yMax / __bonkCellYSize);
+        var _shapeZMax = floor(_aabb.zMax / __bonkCellZSize);
+        
+        if ((_shapeXMin > _maxCellX) || (_shapeYMin > _maxCellY) || (_shapeZMin > _maxCellZ)
+        ||  (_shapeXMax < _minCellX) || (_shapeYMax < _minCellY) || (_shapeZMax < _minCellZ))
         {
             //Range is outside bounds
             return;
         }
         
-        _xMin = clamp(_xMin, _minCellX, _maxCellX);
-        _yMin = clamp(_yMin, _minCellY, _maxCellY);
-        _zMin = clamp(_zMin, _minCellZ, _maxCellZ);
+        _shapeXMin = clamp(_shapeXMin, _minCellX, _maxCellX);
+        _shapeYMin = clamp(_shapeYMin, _minCellY, _maxCellY);
+        _shapeZMin = clamp(_shapeZMin, _minCellZ, _maxCellZ);
         
-        _xMax = clamp(_xMax, _minCellX, _maxCellX);
-        _yMax = clamp(_yMax, _minCellY, _maxCellY);
-        _zMax = clamp(_zMax, _minCellZ, _maxCellZ);
+        _shapeXMax = clamp(_shapeXMax, _minCellX, _maxCellX);
+        _shapeYMax = clamp(_shapeYMax, _minCellY, _maxCellY);
+        _shapeZMax = clamp(_shapeZMax, _minCellZ, _maxCellZ);
         
-        var _z = _zMin;
-        repeat(1 + _zMax - _zMin)
+        static _oldMatrix = matrix_build_identity();
+        matrix_get(matrix_world, _oldMatrix);
+        matrix_set(matrix_world, __bonkMatrix);
+        
+        var _z = _shapeZMin;
+        repeat(1 + _shapeZMax - _shapeZMin)
         {
-            var _y = _yMin;
-            repeat(1 + _yMax - _yMin)
+            var _y = _shapeYMin;
+            repeat(1 + _shapeYMax - _shapeYMin)
             {
-                var _x = _xMin;
-                repeat(1 + _xMax - _xMin)
+                var _x = _shapeXMin;
+                repeat(1 + _shapeXMax - _shapeXMin)
                 {
                     var _shapeArray = __GetShapeArrayFromCellUnsafe(_x, _y, _z);
                     var _i = 0;
@@ -699,16 +700,12 @@ function __BonkCommonMesh(_meshData)
         }
         
         ds_map_clear(_map);
+        matrix_set(matrix_world, _oldMatrix);
     }
     
     DrawShapesFromArray = function(_array, _color = undefined, _wireframe = undefined)
     {
         static _map = ds_map_create();
-        
-        //TODO - Use matrix transform
-        var _xShape = x;
-        var _yShape = y;
-        var _zShape = z;
         
         var _minCellX = __bonkMinCellX;
         var _minCellY = __bonkMinCellY;
@@ -718,14 +715,16 @@ function __BonkCommonMesh(_meshData)
         var _maxCellY = __bonkMaxCellY;
         var _maxCellZ = __bonkMaxCellZ;
         
-        __BonkSetWorldMatrix(x, y, z);
+        static _oldMatrix = matrix_build_identity();
+        matrix_get(matrix_world, _oldMatrix);
+        matrix_set(matrix_world, __bonkMatrix);
         
         var _j = 0;
         repeat(array_length(_array) div 3)
         {
-            var _x = floor(clamp(_array[_j  ] - _xShape, _minCellX, _maxCellX));
-            var _y = floor(clamp(_array[_j+1] - _yShape, _minCellY, _maxCellY));
-            var _z = floor(clamp(_array[_j+2] - _zShape, _minCellZ, _maxCellZ));
+            var _x = floor(clamp(_array[_j  ], _minCellX, _maxCellX));
+            var _y = floor(clamp(_array[_j+1], _minCellY, _maxCellY));
+            var _z = floor(clamp(_array[_j+2], _minCellZ, _maxCellZ));
             
             var _shapeArray = __GetShapeArrayFromCellUnsafe(_x, _y, _z);
             var _i = 0;
@@ -745,13 +744,14 @@ function __BonkCommonMesh(_meshData)
         }
         
         ds_map_clear(_map);
-        __BonkResetWorldMatrix();
+        matrix_set(matrix_world, _oldMatrix);
     }
     
     DrawShapes = function(_color = undefined, _wireframe = undefined)
     {
-        //TODO - Use matrix transform
-        __BonkSetWorldMatrix(x, y, z);
+        static _oldMatrix = matrix_build_identity();
+        matrix_get(matrix_world, _oldMatrix);
+        matrix_set(matrix_world, __bonkMatrix);
         
         var _bonkTriangleArray = __bonkTriangleArray;
         var _i = 0;
@@ -761,18 +761,13 @@ function __BonkCommonMesh(_meshData)
             ++_i;
         }
         
-        __BonkResetWorldMatrix();
+        matrix_set(matrix_world, _oldMatrix);
     }
     
     DebugDraw = DrawShapes;
     
     DrawCellsFromArray = function(_array, _color = undefined, _wireframe = true)
     {
-        //TODO - Use matrix transform
-        var _xShape = x;
-        var _yShape = y;
-        var _zShape = z;
-        
         var _cellXSize = __bonkCellXSize;
         var _cellYSize = __bonkCellYSize;
         var _cellZSize = __bonkCellZSize;
@@ -784,6 +779,10 @@ function __BonkCommonMesh(_meshData)
         var _maxCellX = __bonkMaxCellX;
         var _maxCellY = __bonkMaxCellY;
         var _maxCellZ = __bonkMaxCellZ;
+        
+        static _oldMatrix = matrix_build_identity();
+        matrix_get(matrix_world, _oldMatrix);
+        matrix_set(matrix_world, __bonkMatrix);
         
         var _i = 0;
         repeat(array_length(_array) div 3)
@@ -792,23 +791,18 @@ function __BonkCommonMesh(_meshData)
             var _y = floor(clamp(_array[_i+1], _minCellY, _maxCellY));
             var _z = floor(clamp(_array[_i+2], _minCellZ, _maxCellZ));
             
-            UggAABB(_xShape + _cellXSize*(_x + 0.5),
-                    _yShape + _cellYSize*(_y + 0.5),
-                    _zShape + _cellZSize*(_z + 0.5),
+            UggAABB(_cellXSize*(_x + 0.5), _cellYSize*(_y + 0.5), _cellZSize*(_z + 0.5),
                     _cellXSize, _cellYSize, _cellZSize,
                     _color, _wireframe);
             
             _i += 3;
         }
+        
+        matrix_set(matrix_world, _oldMatrix);
     }
     
     DrawCellsFromRange = function(_struct, _color = undefined, _wireframe = true, _checkerboard = false)
     {
-        //TODO - Use matrix transform
-        var _xShape = x;
-        var _yShape = y;
-        var _zShape = z;
-        
         var _cellXSize = __bonkCellXSize;
         var _cellYSize = __bonkCellYSize;
         var _cellZSize = __bonkCellZSize;
@@ -821,13 +815,15 @@ function __BonkCommonMesh(_meshData)
         var _maxCellY = __bonkMaxCellY;
         var _maxCellZ = __bonkMaxCellZ;
         
-        var _xMin = floor((_struct.xMin - _xShape) / _cellXSize);
-        var _yMin = floor((_struct.yMin - _yShape) / _cellYSize);
-        var _zMin = floor((_struct.zMin - _zShape) / _cellZSize);
+        var _aabb = GetOtherAABB(_struct);
         
-        var _xMax = floor((_struct.xMax - _xShape) / _cellXSize);
-        var _yMax = floor((_struct.yMax - _yShape) / _cellYSize);
-        var _zMax = floor((_struct.zMax - _zShape) / _cellZSize);
+        var _xMin = floor(_aabb.xMin / _cellXSize);
+        var _yMin = floor(_aabb.yMin / _cellYSize);
+        var _zMin = floor(_aabb.zMin / _cellZSize);
+                                       
+        var _xMax = floor(_aabb.xMax / _cellXSize);
+        var _yMax = floor(_aabb.yMax / _cellYSize);
+        var _zMax = floor(_aabb.zMax / _cellZSize);
         
         if ((_xMin > _maxCellX) || (_yMin > _maxCellY) || (_zMin > _maxCellZ)
         ||  (_xMax < _minCellX) || (_yMax < _minCellY) || (_zMax < _minCellZ))
@@ -844,6 +840,10 @@ function __BonkCommonMesh(_meshData)
         _yMax = clamp(_yMax, _minCellY, _maxCellY);
         _zMax = clamp(_zMax, _minCellZ, _maxCellZ);
         
+        static _oldMatrix = matrix_build_identity();
+        matrix_get(matrix_world, _oldMatrix);
+        matrix_set(matrix_world, __bonkMatrix);
+        
         var _z = _zMin;
         repeat(1 + _zMax - _zMin)
         {
@@ -855,9 +855,7 @@ function __BonkCommonMesh(_meshData)
                 {
                     if ((not _checkerboard) || ((abs(_x + _y + _z) mod 2) == 1))
                     {
-                        UggAABB(_xShape + _cellXSize*(_x + 0.5),
-                                _yShape + _cellYSize*(_y + 0.5),
-                                _zShape + _cellZSize*(_z + 0.5),
+                        UggAABB(_cellXSize*(_x + 0.5), _cellYSize*(_y + 0.5), _cellZSize*(_z + 0.5),
                                 _cellXSize, _cellYSize, _cellZSize,
                                 _color, _wireframe);
                     }
@@ -870,6 +868,8 @@ function __BonkCommonMesh(_meshData)
             
             ++_z;
         }
+        
+        matrix_set(matrix_world, _oldMatrix);
     }
     
     DrawCells = function(_color = undefined, _wireframe = true, _checkerboard = true)
@@ -879,7 +879,7 @@ function __BonkCommonMesh(_meshData)
     
     DrawNeighborhoodForRange = function(_aabb, _color)
     {
-        DrawCellsFromRange(_aabb);
+        DrawCellsFromRange(variable_clone(_aabb, 0));
         
         var _oldEnable = gpu_get_ztestenable();
         var _oldWrite = gpu_get_zwriteenable();
