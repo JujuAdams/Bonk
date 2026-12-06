@@ -5,4 +5,4 @@ model = DotobjModelLoadFile("FoxyBar.obj");
 meshData = new BonkMeshData(10, 10, 10);
 meshData.AddVertexBuffer(model.GetVertexBufferArray(), DotobjGetVertexFormat());
 
-BonkSetupMesh(matrix_build(x, y, 0,    0,0,45,   3,3,3), meshData);
+BonkSetupMesh(meshData, matrix_build(x, y, 0,    0,0,45,   3,3,3));

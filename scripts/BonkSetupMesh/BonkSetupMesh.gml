@@ -123,11 +123,11 @@
 ///   Various cached values that are used to speed up collision detection. These are **read-only**
 ///   and even then you'll probably never need to read these variables.
 /// 
-/// @param matrix
 /// @param meshData
+/// @param matrix
 /// @param [groupVector=BONK_DEFAULT_GROUP]
 
-function BonkSetupMesh(_matrix, _meshData, _groupVector = BONK_DEFAULT_GROUP)
+function BonkSetupMesh(_meshData, _matrix, _groupVector = BONK_DEFAULT_GROUP)
 {
     if (not __BonkIsInstance())
     {

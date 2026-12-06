@@ -4,10 +4,10 @@
 /// information please refer to `BonkSetupMesh()` (though native GameMaker variables other than
 /// `x` and `y` will not be set for structs).
 /// 
-/// @param matrix
 /// @param meshData
+/// @param matrix
 
-function BonkStructMesh(_matrix, _meshData) constructor
+function BonkStructMesh(_meshData, _matrix) constructor
 {
     if (BONK_DEBUG_STRUCTS)
     {
